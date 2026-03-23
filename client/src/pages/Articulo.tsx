@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { articles } from "@/lib/blog-data";
 import { ArrowLeft, Calculator } from "lucide-react";
 import { Link, useRoute } from "wouter";
+import { LeadBanner } from "@/components/sections/LeadBanner";
 
 export default function Articulo() {
   const [, params] = useRoute("/blog/:slug");
@@ -66,6 +67,8 @@ export default function Articulo() {
             />
 
             {/* CTA Final obligatorio en artículos para monetización */}
+            <LeadBanner />
+            
             <div className="mt-16 bg-gradient-to-br from-primary/5 to-secondary/5 border-2 border-primary/20 rounded-2xl p-8 text-center">
               <h3 className="text-2xl font-bold mb-3 font-display">¿Listo para dar el siguiente paso?</h3>
               <p className="text-slate-600 dark:text-slate-300 mb-6 max-w-lg mx-auto">

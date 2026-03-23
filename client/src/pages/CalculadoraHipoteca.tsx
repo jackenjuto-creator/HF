@@ -5,8 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
-import { Button } from "@/components/ui/button";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from "recharts";
+import { LeadBanner } from "@/components/sections/LeadBanner";
 
 export default function CalculadoraHipoteca() {
   const [precio, setPrecio] = useState(200000);
@@ -227,6 +227,8 @@ export default function CalculadoraHipoteca() {
               
             </div>
           </div>
+          
+          <LeadBanner />
         </div>
       </main>
       

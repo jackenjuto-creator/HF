@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Info, Lock, ArrowUpDown } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from "recharts";
+import { LeadBanner } from "@/components/sections/LeadBanner";
 
 export default function FijaVsVariable() {
   const [importeHipoteca, setImporteHipoteca] = useState(150000);
@@ -252,6 +253,8 @@ export default function FijaVsVariable() {
 
             </div>
           </div>
+          
+          <LeadBanner />
         </div>
       </main>
       

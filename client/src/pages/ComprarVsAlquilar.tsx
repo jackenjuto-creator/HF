@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Info, ThumbsUp, TrendingDown, Home, Key } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { LeadBanner } from "@/components/sections/LeadBanner";
 
 export default function ComprarVsAlquilar() {
   // Estado para la compra
@@ -304,6 +305,8 @@ export default function ComprarVsAlquilar() {
 
             </div>
           </div>
+          
+          <LeadBanner />
         </div>
       </main>
       
