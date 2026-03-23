@@ -7,8 +7,12 @@ import Home from "@/pages/Home";
 import CalculadoraHipoteca from "@/pages/CalculadoraHipoteca";
 import ComprarVsAlquilar from "@/pages/ComprarVsAlquilar";
 import FijaVsVariable from "@/pages/FijaVsVariable";
-import Mercado from "./pages/Mercado";
-import Glosario from "./pages/Glosario";
+import Mercado from "@/pages/Mercado";
+import Glosario from "@/pages/Glosario";
+import Blog from "@/pages/Blog";
+import Articulo from "@/pages/Articulo";
+import MejorHipoteca from "@/pages/MejorHipoteca";
+import Legal from "@/pages/Legal";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +24,12 @@ function Router() {
       <Route path="/fija-vs-variable" component={FijaVsVariable}/>
       <Route path="/mercado" component={Mercado}/>
       <Route path="/glosario" component={Glosario}/>
+      <Route path="/blog" component={Blog}/>
+      <Route path="/blog/:slug" component={Articulo}/>
+      <Route path="/mejor-hipoteca" component={MejorHipoteca}/>
+      <Route path="/aviso-legal" component={Legal}/>
+      <Route path="/privacidad" component={Legal}/>
+      <Route path="/cookies" component={Legal}/>
       <Route component={NotFound} />
     </Switch>
   );

@@ -1,0 +1,171 @@
+PROMPT PARA BASE44 (MEJORA + MONETIZACIÓN)
+
+Eres un experto en SEO, UX/UI, copywriting y monetización de productos fintech. Vas a mejorar una web ya creada llamada HipotecaFácil.
+
+Tu objetivo es:
+
+Mejorar la calidad de los artículos existentes
+Corregir formato y legibilidad
+Añadir más contenido SEO (25 artículos nuevos)
+Implementar un sistema de monetización basado en generación de leads hipotecarios
+✍️ MEJORA DE LOS ARTÍCULOS EXISTENTES
+Problemas actuales a corregir:
+Saltos de línea innecesarios
+Mala estructura visual
+Títulos sin formato
+Párrafos poco desarrollados
+Requisitos obligatorios:
+Formato:
+Título principal en H1
+Subtítulos en H2 y H3
+Títulos en negrita
+Párrafos de 3–5 líneas máximo
+Uso de listas (bullet points)
+Separación clara entre secciones
+Contenido:
+Mínimo 1200 palabras por artículo
+Explicaciones claras y prácticas
+Ejemplos reales en España
+Lenguaje sencillo
+Estructura obligatoria de cada artículo:
+Introducción (enganche + problema)
+Explicación clara del tema
+Ejemplos prácticos
+Consejos útiles
+Conclusión
+CTA (ejemplo: "Calcula tu hipoteca ahora")
+🧠 NUEVOS 25 ARTÍCULOS (SEO)
+
+Añadir los siguientes artículos con SEO optimizado:
+
+Hipotecas avanzadas
+Cómo afecta tu perfil financiero a la hipoteca
+Qué miran los bancos antes de conceder una hipoteca
+Cómo mejorar tu perfil para conseguir una hipoteca
+Hipotecas para jóvenes en España
+Hipotecas al 100%: cuándo son posibles
+Qué es la preaprobación hipotecaria
+Cuánto tarda el banco en conceder una hipoteca
+Qué hacer si te deniegan una hipoteca
+Estrategia inmobiliaria
+Cómo comprar tu primera vivienda paso a paso
+Señales de que es buen momento para comprar
+Cómo detectar oportunidades inmobiliarias
+Comprar vivienda para alquilar: guía completa
+Rentabilidad inmobiliaria: cómo calcularla
+Qué es el cash flow en inmobiliaria
+Finanzas y planificación
+Cómo planificar la compra de una vivienda
+Cuánto dinero necesitas realmente para comprar casa
+Cómo preparar tus finanzas antes de una hipoteca
+Qué ingresos necesitas para una hipoteca
+SEO long-tail
+Mejor hipoteca para jóvenes en España 2026
+Cuánto pagarías por una hipoteca de 150.000€
+Hipoteca fija o variable con euríbor alto
+Simulador de hipoteca con diferentes escenarios
+Cómo calcular si una casa es rentable
+Cuánto cuesta comprar una casa en España en 2026
+Cómo ahorrar para la entrada de una vivienda
+💰 SISTEMA DE MONETIZACIÓN (LEADS HIPOTECARIOS)
+Objetivo:
+
+Generar ingresos mediante captación de leads cualificados interesados en hipotecas.
+
+💡 MODELO DE NEGOCIO PRINCIPAL
+Afiliación con entidades financieras / brokers hipotecarios:
+
+Implementar un sistema donde:
+
+El usuario realiza simulaciones
+Se le ofrece una "mejor opción personalizada"
+Se le redirige a partners
+Se captura el lead
+🔧 IMPLEMENTACIÓN
+1. Botón estratégico (muy importante)
+
+Añadir botón visible en:
+
+A) Página principal:
+Texto: "Consigue tu hipoteca personalizada"
+B) Después de cada simulación:
+Texto dinámico:
+"Según tus datos, puedes acceder a una hipoteca desde X €/mes"
+CTA: "Ver ofertas reales de hipotecas"
+2. Landing de conversión
+
+Crear página:
+
+👉 /mejor-hipoteca
+
+Contenido:
+Resumen personalizado del usuario
+Beneficios:
+Comparación de bancos
+Sin compromiso
+Gratis
+Formulario:
+
+Campos:
+
+Nombre
+Email
+Teléfono
+Precio vivienda
+Ahorros
+Ingresos
+
+CTA:
+👉 "Quiero que me contacten con las mejores hipotecas"
+
+3. Integración con partners
+
+Integrar con:
+
+Brokers hipotecarios (ej: iAhorro, Housfy, Trioteca)
+Sistemas de afiliación o API
+
+Si no hay integración:
+
+Guardar leads en base de datos
+Preparar exportación CSV
+4. Lead scoring (importante)
+
+Clasificar usuarios según calidad:
+
+Alta: tiene ahorro + ingresos estables
+Media
+Baja
+
+Priorizar leads de alta calidad
+
+5. Estrategia adicional de monetización
+A) Google AdSense (secundario)
+Solo en blog
+No intrusivo
+B) Afiliación:
+Seguros hogar
+Tasaciones
+Reformas
+📈 OPTIMIZACIÓN DE CONVERSIÓN
+Añadir urgencia:
+"Solo 3 bancos disponibles para tu perfil"
+Prueba social:
+"Más de 10.000 usuarios ya han conseguido hipoteca"
+Simplicidad extrema
+Botones grandes y visibles
+🔗 SEO + CONTENIDO
+Insertar CTA en TODOS los artículos
+Enlazar artículos entre sí
+Enlazar a calculadoras
+Enlazar a página de leads
+⚙️ EXTRAS IMPORTANTES
+Añadir aviso legal + política de privacidad (RGPD)
+Checkbox consentimiento datos
+Optimización móvil
+Velocidad de carga rápida
+🧠 PRIORIDAD
+Mejorar calidad de artículos (CRÍTICO)
+Implementar monetización (CRÍTICO)
+Añadir nuevos artículos SEO
+Optimizar conversión

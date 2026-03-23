@@ -18,8 +18,11 @@ export function Navbar() {
       <Link href="/mercado" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
         Mercado Inmobiliario
       </Link>
-      <Link href="/educacion" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-        Guías y Ayuda
+      <Link href="/blog" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+        Blog
+      </Link>
+      <Link href="/glosario" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+        Glosario
       </Link>
     </>
   );
@@ -47,11 +50,11 @@ export function Navbar() {
             <Search className="h-4 w-4" />
           </Button>
           <div className="hidden md:flex items-center gap-2">
-            <Button variant="outline" className="font-medium">
-              Iniciar sesión
+            <Button variant="outline" className="font-medium" asChild>
+              <Link href="/calculadora-hipoteca">Simulador</Link>
             </Button>
-            <Button className="font-medium bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-              Calcula tu hipoteca
+            <Button className="font-medium bg-secondary hover:bg-secondary/90 text-secondary-foreground" asChild>
+              <Link href="/mejor-hipoteca">Consigue tu hipoteca personalizada</Link>
             </Button>
           </div>
 
@@ -68,11 +71,11 @@ export function Navbar() {
                   <NavLinks />
                 </nav>
                 <div className="mt-auto flex flex-col gap-3 pb-6">
-                  <Button variant="outline" className="w-full justify-center">
-                    Iniciar sesión
+                  <Button variant="outline" className="w-full justify-center" asChild>
+                    <Link href="/calculadora-hipoteca">Simulador</Link>
                   </Button>
-                  <Button className="w-full justify-center bg-secondary hover:bg-secondary/90">
-                    Calcula tu hipoteca
+                  <Button className="w-full justify-center bg-secondary hover:bg-secondary/90 text-secondary-foreground" asChild onClick={() => setIsOpen(false)}>
+                    <Link href="/mejor-hipoteca">Consigue tu hipoteca personalizada</Link>
                   </Button>
                 </div>
               </div>
