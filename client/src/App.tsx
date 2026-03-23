@@ -13,12 +13,16 @@ import Blog from "@/pages/Blog";
 import Articulo from "@/pages/Articulo";
 import MejorHipoteca from "@/pages/MejorHipoteca";
 import Legal from "@/pages/Legal";
+import Simuladores from "@/pages/Simuladores";
+import Comparadores from "@/pages/Comparadores";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home}/>
+      <Route path="/simuladores" component={Simuladores}/>
+      <Route path="/comparadores" component={Comparadores}/>
       <Route path="/calculadora-hipoteca" component={CalculadoraHipoteca}/>
       <Route path="/comprar-vs-alquilar" component={ComprarVsAlquilar}/>
       <Route path="/fija-vs-variable" component={FijaVsVariable}/>

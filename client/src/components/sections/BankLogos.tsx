@@ -2,11 +2,28 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 
+import santanderImg from "@/assets/images/banks/santander.png";
+import bbvaImg from "@/assets/images/banks/bbva.png";
+import caixabankImg from "@/assets/images/banks/caixabank.png";
+import sabadellImg from "@/assets/images/banks/sabadell.png";
+import bankinterImg from "@/assets/images/banks/bankinter.png";
+import unicajaImg from "@/assets/images/banks/unicaja.png";
+import abancaImg from "@/assets/images/banks/abanca.png";
+import ibercajaImg from "@/assets/images/banks/ibercaja.png";
+import kutxabankImg from "@/assets/images/banks/kutxabank.png";
+import ingImg from "@/assets/images/banks/ing.png";
+
 const banks = [
-  "Banco Santander", "BBVA", "CaixaBank", "Banco Sabadell", 
-  "Bankinter", "Unicaja Banco", "Abanca", "Ibercaja",
-  "Kutxabank", "ING", "Openbank", "EVO Banco",
-  "MyInvestor", "Pibank", "Targobank"
+  { name: "Santander", img: santanderImg },
+  { name: "BBVA", img: bbvaImg },
+  { name: "CaixaBank", img: caixabankImg },
+  { name: "Sabadell", img: sabadellImg },
+  { name: "Bankinter", img: bankinterImg },
+  { name: "Unicaja", img: unicajaImg },
+  { name: "Abanca", img: abancaImg },
+  { name: "Ibercaja", img: ibercajaImg },
+  { name: "Kutxabank", img: kutxabankImg },
+  { name: "ING", img: ingImg }
 ];
 
 export function BankLogos() {
@@ -19,14 +36,15 @@ export function BankLogos() {
         <p className="text-muted-foreground mt-4 text-lg">Nosotros negociamos por ti para que consigas las mejores condiciones del mercado</p>
       </div>
 
-      <div className="relative flex overflow-x-hidden group">
-        <div className="animate-marquee whitespace-nowrap flex items-center space-x-12 py-4">
+      <div className="relative flex overflow-x-hidden group mt-16">
+        <div className="animate-marquee whitespace-nowrap flex items-center space-x-16 py-4">
           {[...banks, ...banks].map((bank, i) => (
             <div 
               key={i} 
-              className="text-xl md:text-2xl font-bold text-slate-300 dark:text-slate-700 mx-8 uppercase tracking-widest whitespace-nowrap"
+              className="mx-8 grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300 flex items-center justify-center h-16"
+              title={bank.name}
             >
-              {bank}
+              <img src={bank.img} alt={`Logo de ${bank.name}`} className="h-full object-contain max-w-[120px]" />
             </div>
           ))}
         </div>

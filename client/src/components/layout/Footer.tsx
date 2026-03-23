@@ -35,8 +35,8 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               <li><Link href="/blog" className="hover:text-primary transition-colors">Blog Inmobiliario</Link></li>
               <li><Link href="/glosario" className="hover:text-primary transition-colors">Glosario Financiero</Link></li>
-              <li><Link href="/analisis-mercado" className="hover:text-primary transition-colors">Análisis de Mercado</Link></li>
-              <li><Link href="/guias" className="hover:text-primary transition-colors">Guías paso a paso</Link></li>
+              <li><Link href="/mercado" className="hover:text-primary transition-colors">Análisis de Mercado</Link></li>
+              <li><Link href="/mejor-hipoteca" className="hover:text-primary transition-colors">Estudio Gratuito</Link></li>
             </ul>
           </div>
 
@@ -46,7 +46,7 @@ export function Footer() {
               <li><Link href="/aviso-legal" className="hover:text-primary transition-colors">Aviso Legal</Link></li>
               <li><Link href="/privacidad" className="hover:text-primary transition-colors">Política de Privacidad</Link></li>
               <li><Link href="/cookies" className="hover:text-primary transition-colors">Política de Cookies</Link></li>
-              <li><Link href="/contacto" className="hover:text-primary transition-colors">Contacto</Link></li>
+              <li><Link href="/mejor-hipoteca" className="hover:text-primary transition-colors">Contacto</Link></li>
             </ul>
           </div>
         </div>
