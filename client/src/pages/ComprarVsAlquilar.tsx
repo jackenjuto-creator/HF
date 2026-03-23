@@ -38,35 +38,44 @@ export default function ComprarVsAlquilar() {
   // Proyección a [plazo] años
   const proyeccion = [];
   let valorPropiedadActual = precioCompra;
-  let alquilerMensualActual = alquilerMensual;
-  let capitalInvertidoAhorros = ahorroCompra; // Si no compramos, invertimos este ahorro
   
-  let costeTotalCompraAcumulado = gastosCompra;
-  let costeTotalAlquilerAcumulado = 0;
+  // Para la compra, el patrimonio es el valor de la casa
+  let patrimonioCompraAnual = 0;
+  
+  // Para el alquiler, el patrimonio son los ahorros iniciales más la diferencia mensual invertida
+  let capitalInvertidoAhorros = ahorroCompra; 
+  let alquilerMensualActual = alquilerMensual;
   
   for (let anio = 1; anio <= plazo; anio++) {
     // Escenario Compra
     valorPropiedadActual *= (1 + (revalorizacionAnual/100));
-    const costeHipotecaAnual = cuotaHipoteca * 12;
-    costeTotalCompraAcumulado += costeHipotecaAnual + gastosMantenimiento;
+    
+    // Al final del año, ¿cuánto debemos al banco? (Aproximación lineal para el gráfico)
+    const proporcionPagada = anio / plazo;
+    const deudaPendiente = hipoteca * (1 - proporcionPagada);
+    patrimonioCompraAnual = valorPropiedadActual - deudaPendiente;
     
     // Escenario Alquiler
-    const costeAlquilerAnual = alquilerMensualActual * 12;
-    costeTotalAlquilerAcumulado += costeAlquilerAnual;
-    alquilerMensualActual *= (1 + (inflacionAlquiler/100));
-    
-    // Diferencia de flujo de caja invertida (Si alquilar cuesta menos que comprar (cuota+mantenimiento), se invierte la diferencia)
+    // Se gasta el alquiler mensual. El coste mensual de compra es cuota + mantenimiento/12.
+    // Si la compra es más cara mensualmente que el alquiler, esa diferencia la invierte el inquilino.
+    // Si el alquiler es más caro que la compra, el inquilino pierde capacidad de ahorro frente al comprador.
     const costeCompraMensualTotal = cuotaHipoteca + (gastosMantenimiento/12);
-    if (costeCompraMensualTotal > alquilerMensualActual) {
-      capitalInvertidoAhorros += (costeCompraMensualTotal - alquilerMensualActual) * 12;
-    }
+    const diferenciaMensual = costeCompraMensualTotal - alquilerMensualActual;
+    
+    // Invertimos el capital base
     capitalInvertidoAhorros *= (1 + (rentabilidadAhorros/100));
+    
+    // Añadimos la diferencia mensual invertida (puede ser negativa si el alquiler es más caro)
+    capitalInvertidoAhorros += diferenciaMensual * 12;
+    
+    // El alquiler sube con la inflación
+    alquilerMensualActual *= (1 + (inflacionAlquiler/100));
 
     if (anio % 5 === 0 || anio === plazo || anio === 1) {
       proyeccion.push({
         anio: `Año ${anio}`,
-        patrimonioCompra: Math.round(valorPropiedadActual), // Al final del plazo, la casa es tuya y no hay deuda
-        patrimonioAlquiler: Math.round(capitalInvertidoAhorros),
+        patrimonioCompra: Math.round(patrimonioCompraAnual),
+        patrimonioAlquiler: Math.max(0, Math.round(capitalInvertidoAhorros)), // No puede ser menor a 0
       });
     }
   }
