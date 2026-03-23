@@ -36,15 +36,27 @@ export function BankLogos() {
         <p className="text-muted-foreground mt-4 text-lg">Nosotros negociamos por ti para que consigas las mejores condiciones del mercado</p>
       </div>
 
-      <div className="relative flex overflow-x-hidden group mt-16">
-        <div className="animate-marquee whitespace-nowrap flex items-center space-x-16 py-4">
-          {[...banks, ...banks].map((bank, i) => (
+      <div className="relative w-full overflow-hidden mt-16 group flex">
+        {/* Usamos dos contenedores duplicados para el scroll infinito perfecto */}
+        <div className="flex animate-marquee shrink-0 items-center space-x-16 px-8">
+          {banks.map((bank, i) => (
             <div 
-              key={i} 
-              className="mx-8 grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300 flex items-center justify-center h-16"
+              key={`b1-${i}`} 
+              className="flex items-center justify-center h-16 w-32 shrink-0 transition-transform hover:scale-110"
               title={bank.name}
             >
-              <img src={bank.img} alt={`Logo de ${bank.name}`} className="h-full object-contain max-w-[120px]" />
+              <img src={bank.img} alt={`Logo de ${bank.name}`} className="h-full w-full object-contain drop-shadow-sm" />
+            </div>
+          ))}
+        </div>
+        <div className="flex animate-marquee shrink-0 items-center space-x-16 px-8">
+          {banks.map((bank, i) => (
+            <div 
+              key={`b2-${i}`} 
+              className="flex items-center justify-center h-16 w-32 shrink-0 transition-transform hover:scale-110"
+              title={bank.name}
+            >
+              <img src={bank.img} alt={`Logo de ${bank.name}`} className="h-full w-full object-contain drop-shadow-sm" />
             </div>
           ))}
         </div>

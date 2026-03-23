@@ -7,27 +7,27 @@ import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Info, ThumbsUp, TrendingDown, Home, Key } from "lucide-react";
+import { Info, ThumbsUp, TrendingDown, Home, Key, Trash2, PiggyBank } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { LeadBanner } from "@/components/sections/LeadBanner";
 
 export default function ComprarVsAlquilar() {
   // Estado para la compra
   const [precioCompra, setPrecioCompra] = useState(250000);
-  const [ahorroCompra, setAhorroCompra] = useState(60000);
+  const [ahorroCompra, setAhorroCompra] = useState(75000);
   const [interesHipoteca, setInteresHipoteca] = useState(2.8);
   const [plazo, setPlazo] = useState(30);
   const [gastosMantenimiento, setGastosMantenimiento] = useState(1500); // IBI, comunidad, seguros por año
-  const [revalorizacionAnual, setRevalorizacionAnual] = useState(2.5); // %
+  const [revalorizacionAnual, setRevalorizacionAnual] = useState(2.0); // %
 
   // Estado para el alquiler
   const [alquilerMensual, setAlquilerMensual] = useState(1000);
-  const [inflacionAlquiler, setInflacionAlquiler] = useState(2); // % aumento anual
-  const [rentabilidadAhorros, setRentabilidadAhorros] = useState(4); // % retorno de invertir el dinero en vez de comprar
+  const [inflacionAlquiler, setInflacionAlquiler] = useState(2.0); // % aumento anual
+  const [rentabilidadAhorros, setRentabilidadAhorros] = useState(4.0); // % retorno de invertir el dinero en vez de comprar
 
   // Cálculos de Compra
-  const gastosCompra = precioCompra * 0.10; // 10% gastos
-  const hipoteca = precioCompra - (ahorroCompra - gastosCompra);
+  const impuestosYGastosCompra = precioCompra * 0.10; // 10% de gastos
+  const hipoteca = precioCompra - (ahorroCompra - impuestosYGastosCompra);
   
   const interesMensual = interesHipoteca / 100 / 12;
   const numPagos = plazo * 12;
@@ -35,53 +35,60 @@ export default function ComprarVsAlquilar() {
     ? (hipoteca * interesMensual * Math.pow(1 + interesMensual, numPagos)) / (Math.pow(1 + interesMensual, numPagos) - 1)
     : 0;
 
-  // Proyección a [plazo] años
+  // Variables para resultados finales
+  let valorPropiedadFinal = precioCompra;
+  let ahorrosInvertidosAlquiler = ahorroCompra; // Si alquilas, no gastas el ahorro inicial, lo inviertes
+  
+  let totalFondoPerdidoCompra = impuestosYGastosCompra; // Impuestos de compra es dinero perdido
+  let totalFondoPerdidoAlquiler = 0;
+  
+  let alquilerActual = alquilerMensual;
   const proyeccion = [];
-  let valorPropiedadActual = precioCompra;
-  
-  // Para la compra, el patrimonio es el valor de la casa
-  let patrimonioCompraAnual = 0;
-  
-  // Para el alquiler, el patrimonio son los ahorros iniciales más la diferencia mensual invertida
-  let capitalInvertidoAhorros = ahorroCompra; 
-  let alquilerMensualActual = alquilerMensual;
-  
-  for (let anio = 1; anio <= plazo; anio++) {
-    // Escenario Compra
-    valorPropiedadActual *= (1 + (revalorizacionAnual/100));
-    
-    // Al final del año, ¿cuánto debemos al banco? (Aproximación lineal para el gráfico)
-    const proporcionPagada = anio / plazo;
-    const deudaPendiente = hipoteca * (1 - proporcionPagada);
-    patrimonioCompraAnual = valorPropiedadActual - deudaPendiente;
-    
-    // Escenario Alquiler
-    // Se gasta el alquiler mensual. El coste mensual de compra es cuota + mantenimiento/12.
-    // Si la compra es más cara mensualmente que el alquiler, esa diferencia la invierte el inquilino.
-    // Si el alquiler es más caro que la compra, el inquilino pierde capacidad de ahorro frente al comprador.
-    const costeCompraMensualTotal = cuotaHipoteca + (gastosMantenimiento/12);
-    const diferenciaMensual = costeCompraMensualTotal - alquilerMensualActual;
-    
-    // Invertimos el capital base
-    capitalInvertidoAhorros *= (1 + (rentabilidadAhorros/100));
-    
-    // Añadimos la diferencia mensual invertida (puede ser negativa si el alquiler es más caro)
-    capitalInvertidoAhorros += diferenciaMensual * 12;
-    
-    // El alquiler sube con la inflación
-    alquilerMensualActual *= (1 + (inflacionAlquiler/100));
 
-    if (anio % 5 === 0 || anio === plazo || anio === 1) {
+  for (let anio = 1; anio <= plazo; anio++) {
+    // === ESCENARIO COMPRA ===
+    // 1. Revalorización de la vivienda
+    valorPropiedadFinal *= (1 + (revalorizacionAnual/100));
+    
+    // 2. Dinero perdido (Intereses + Mantenimiento)
+    // Aproximación de intereses del año: saldo pendiente * interes (simplificado)
+    const saldoPendiente = hipoteca * (1 - (anio / plazo)); // Muy simplificado
+    const interesesAnio = Math.max(0, saldoPendiente * (interesHipoteca/100));
+    totalFondoPerdidoCompra += interesesAnio + gastosMantenimiento;
+
+    // === ESCENARIO ALQUILER ===
+    // 1. Dinero perdido (Pagar el alquiler)
+    const costeAlquilerAnual = alquilerActual * 12;
+    totalFondoPerdidoAlquiler += costeAlquilerAnual;
+    
+    // 2. Diferencia mensual invertida
+    // Comprar = Cuota hipoteca + mantenimiento mensual
+    const costeComprarMensual = cuotaHipoteca + (gastosMantenimiento/12);
+    const diferenciaAhorro = costeComprarMensual - alquilerActual;
+    
+    // El capital invertido crece
+    ahorrosInvertidosAlquiler *= (1 + (rentabilidadAhorros/100));
+    
+    // Y le sumamos o restamos la diferencia mensual de flujos de caja
+    ahorrosInvertidosAlquiler += (diferenciaAhorro * 12);
+    if (ahorrosInvertidosAlquiler < 0) ahorrosInvertidosAlquiler = 0;
+
+    // Actualizamos precio del alquiler para el año que viene
+    alquilerActual *= (1 + (inflacionAlquiler/100));
+
+    if (anio % 5 === 0 || anio === plazo) {
       proyeccion.push({
         anio: `Año ${anio}`,
-        patrimonioCompra: Math.round(patrimonioCompraAnual),
-        patrimonioAlquiler: Math.max(0, Math.round(capitalInvertidoAhorros)), // No puede ser menor a 0
+        patrimonioCompra: Math.round(valorPropiedadFinal),
+        patrimonioAlquiler: Math.round(ahorrosInvertidosAlquiler),
+        perdidoCompra: Math.round(totalFondoPerdidoCompra),
+        perdidoAlquiler: Math.round(totalFondoPerdidoAlquiler),
       });
     }
   }
   
-  const patrimonioFinalCompra = proyeccion[proyeccion.length - 1].patrimonioCompra;
-  const patrimonioFinalAlquiler = proyeccion[proyeccion.length - 1].patrimonioAlquiler;
+  const patrimonioFinalCompra = valorPropiedadFinal;
+  const patrimonioFinalAlquiler = ahorrosInvertidosAlquiler;
   const esMejorComprar = patrimonioFinalCompra > patrimonioFinalAlquiler;
 
   const formatCurrency = (value: number) => {
@@ -97,17 +104,17 @@ export default function ComprarVsAlquilar() {
           <div className="mb-8 max-w-3xl">
             <h1 className="text-3xl md:text-4xl font-bold mb-4">Comprar vs Alquilar</h1>
             <p className="text-muted-foreground text-lg">
-              La eterna pregunta financiera. Introduce tus datos reales y descubre qué opción te generará más patrimonio a largo plazo en tu caso específico.
+              El alquiler es dinero "a fondo perdido", pero comprar también tiene gastos ocultos irrecuperables (intereses, impuestos, IBI). Descubre qué opción te enriquece más a largo plazo.
             </p>
           </div>
 
           <div className="grid xl:grid-cols-12 gap-8">
             {/* Panel de Configuración */}
-            <div className="xl:col-span-5 space-y-6">
+            <div className="xl:col-span-4 space-y-6">
               <Tabs defaultValue="basico" className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="basico">Datos Principales</TabsTrigger>
-                  <TabsTrigger value="avanzado">Ajustes Avanzados</TabsTrigger>
+                  <TabsTrigger value="avanzado">Mercado (Avanzado)</TabsTrigger>
                 </TabsList>
                 
                 <TabsContent value="basico" className="mt-4 space-y-4">
@@ -129,13 +136,10 @@ export default function ComprarVsAlquilar() {
                       
                       <div className="space-y-3">
                         <div className="flex justify-between items-center">
-                          <Label>Ahorro disponible inicial</Label>
+                          <Label>Ahorro disponible (Entrada + Gastos)</Label>
                           <span className="font-semibold">{formatCurrency(ahorroCompra)}</span>
                         </div>
                         <Slider min={10000} max={precioCompra} step={5000} value={[ahorroCompra]} onValueChange={(val) => setAhorroCompra(val[0])} />
-                        {ahorroCompra < precioCompra * 0.3 && (
-                          <p className="text-xs text-amber-600 dark:text-amber-400">Recomendamos tener al menos el 30% ahorrado (20% entrada + 10% gastos).</p>
-                        )}
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
@@ -173,13 +177,13 @@ export default function ComprarVsAlquilar() {
                 <TabsContent value="avanzado" className="mt-4">
                   <Card>
                     <CardHeader>
-                      <CardTitle className="text-lg">Variables del Mercado</CardTitle>
-                      <CardDescription>Ajusta cómo crees que evolucionará la economía</CardDescription>
+                      <CardTitle className="text-lg">Proyecciones Económicas</CardTitle>
+                      <CardDescription>Ajusta el crecimiento del mercado</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6">
                       <div className="space-y-2">
                         <Label className="flex justify-between">
-                          <span>Revalorización anual vivienda</span>
+                          <span>Revalorización vivienda anual</span>
                           <span>{revalorizacionAnual}%</span>
                         </Label>
                         <Slider min={-2} max={8} step={0.5} value={[revalorizacionAnual]} onValueChange={(val) => setRevalorizacionAnual(val[0])} />
@@ -199,15 +203,15 @@ export default function ComprarVsAlquilar() {
                           <span>{rentabilidadAhorros}%</span>
                         </Label>
                         <Slider min={0} max={10} step={0.5} value={[rentabilidadAhorros]} onValueChange={(val) => setRentabilidadAhorros(val[0])} />
-                        <p className="text-xs text-muted-foreground mt-1">Si no compras, asume que inviertes tus ahorros iniciales ({formatCurrency(ahorroCompra)}) en fondos/bolsa.</p>
                       </div>
 
                       <div className="space-y-2">
-                        <Label>Gastos de la casa / año (IBI, seguro, derramas)</Label>
+                        <Label>Gastos de la casa al comprar / año</Label>
                         <div className="flex items-center gap-2">
                           <Input type="number" value={gastosMantenimiento} onChange={(e) => setGastosMantenimiento(Number(e.target.value))} />
                           <span className="text-sm text-muted-foreground">€</span>
                         </div>
+                        <p className="text-xs text-muted-foreground">IBI, comunidad, seguros, derramas.</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -216,7 +220,7 @@ export default function ComprarVsAlquilar() {
             </div>
 
             {/* Panel de Resultados */}
-            <div className="xl:col-span-7 space-y-6">
+            <div className="xl:col-span-8 space-y-6">
               
               <Alert className={esMejorComprar ? "bg-primary/10 border-primary/20" : "bg-secondary/10 border-secondary/20"}>
                 <div className="flex gap-4 items-center">
@@ -225,44 +229,75 @@ export default function ComprarVsAlquilar() {
                   </div>
                   <div>
                     <AlertTitle className="text-xl font-bold">
-                      A {plazo} años, es mejor {esMejorComprar ? "COMPRAR" : "ALQUILAR"}
+                      A {plazo} años, es más rentable {esMejorComprar ? "COMPRAR" : "ALQUILAR"}
                     </AlertTitle>
                     <AlertDescription className="text-base mt-1">
-                      Terminarás con {formatCurrency(Math.abs(patrimonioFinalCompra - patrimonioFinalAlquiler))} más de patrimonio {esMejorComprar ? "comprando esta casa" : "alquilando e invirtiendo tus ahorros"}.
+                      Terminarás con <strong>{formatCurrency(Math.abs(patrimonioFinalCompra - patrimonioFinalAlquiler))}</strong> más de patrimonio neto {esMejorComprar ? "comprando esta casa" : "alquilando e invirtiendo tus ahorros"}.
                     </AlertDescription>
                   </div>
                 </div>
               </Alert>
 
-              <div className="grid md:grid-cols-2 gap-4">
-                <Card className="border-t-4 border-t-primary">
-                  <CardContent className="pt-6">
-                    <h3 className="font-semibold text-muted-foreground mb-2 flex items-center gap-2">
-                      <Home className="h-4 w-4" /> Si Compras
-                    </h3>
-                    <div className="text-3xl font-display font-bold">{formatCurrency(patrimonioFinalCompra)}</div>
-                    <p className="text-sm mt-2 text-muted-foreground">Patrimonio final (Valor casa pagada)</p>
-                    <div className="mt-4 pt-4 border-t space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span>Cuota inicial:</span>
-                        <span className="font-medium">{formatCurrency(cuotaHipoteca)}/mes</span>
+              {/* Tarjetas de Patrimonio vs Pérdida */}
+              <div className="grid md:grid-cols-2 gap-6">
+                {/* Lado Compra */}
+                <Card className="border-t-4 border-t-primary overflow-hidden">
+                  <CardHeader className="bg-primary/5 pb-4">
+                    <CardTitle className="flex items-center gap-2">
+                      <Home className="h-5 w-5 text-primary" />
+                      Balance si Compras
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-6 space-y-6">
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 mb-1">
+                        <PiggyBank className="h-4 w-4" /> Tu Patrimonio en Año {plazo}
+                      </p>
+                      <div className="text-3xl font-display font-bold text-slate-800 dark:text-slate-100">
+                        {formatCurrency(patrimonioFinalCompra)}
                       </div>
+                      <p className="text-xs text-muted-foreground mt-1">Valor de la casa ya pagada (se ha revalorizado un {revalorizacionAnual}% anual).</p>
+                    </div>
+
+                    <div className="bg-red-50 dark:bg-red-950/30 p-4 rounded-xl border border-red-100 dark:border-red-900/50">
+                      <p className="text-sm font-medium text-red-800 dark:text-red-400 flex items-center gap-2 mb-1">
+                        <Trash2 className="h-4 w-4" /> Dinero "A fondo perdido"
+                      </p>
+                      <div className="text-xl font-bold text-red-700 dark:text-red-300">
+                        {formatCurrency(totalFondoPerdidoCompra)}
+                      </div>
+                      <p className="text-xs text-red-600/80 dark:text-red-400/80 mt-1">Suma de impuestos de compra (10%), intereses del banco y mantenimiento.</p>
                     </div>
                   </CardContent>
                 </Card>
                 
-                <Card className="border-t-4 border-t-secondary">
-                  <CardContent className="pt-6">
-                    <h3 className="font-semibold text-muted-foreground mb-2 flex items-center gap-2">
-                      <Key className="h-4 w-4" /> Si Alquilas
-                    </h3>
-                    <div className="text-3xl font-display font-bold">{formatCurrency(patrimonioFinalAlquiler)}</div>
-                    <p className="text-sm mt-2 text-muted-foreground">Patrimonio final (Ahorros invertidos)</p>
-                    <div className="mt-4 pt-4 border-t space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span>Alquiler inicial:</span>
-                        <span className="font-medium">{formatCurrency(alquilerMensual)}/mes</span>
+                {/* Lado Alquiler */}
+                <Card className="border-t-4 border-t-secondary overflow-hidden">
+                  <CardHeader className="bg-secondary/5 pb-4">
+                    <CardTitle className="flex items-center gap-2">
+                      <Key className="h-5 w-5 text-secondary" />
+                      Balance si Alquilas
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-6 space-y-6">
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 mb-1">
+                        <PiggyBank className="h-4 w-4" /> Tu Patrimonio en Año {plazo}
+                      </p>
+                      <div className="text-3xl font-display font-bold text-slate-800 dark:text-slate-100">
+                        {formatCurrency(patrimonioFinalAlquiler)}
                       </div>
+                      <p className="text-xs text-muted-foreground mt-1">Son tus {formatCurrency(ahorroCompra)} iniciales, invertidos al {rentabilidadAhorros}% anual.</p>
+                    </div>
+
+                    <div className="bg-red-50 dark:bg-red-950/30 p-4 rounded-xl border border-red-100 dark:border-red-900/50">
+                      <p className="text-sm font-medium text-red-800 dark:text-red-400 flex items-center gap-2 mb-1">
+                        <Trash2 className="h-4 w-4" /> Dinero "A fondo perdido"
+                      </p>
+                      <div className="text-xl font-bold text-red-700 dark:text-red-300">
+                        {formatCurrency(totalFondoPerdidoAlquiler)}
+                      </div>
+                      <p className="text-xs text-red-600/80 dark:text-red-400/80 mt-1">Es la suma de todos los alquileres pagados a tu casero durante {plazo} años.</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -270,8 +305,8 @@ export default function ComprarVsAlquilar() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Evolución del Patrimonio a {plazo} años</CardTitle>
-                  <CardDescription>Compara cómo crece tu riqueza neta en ambos escenarios a lo largo del tiempo.</CardDescription>
+                  <CardTitle>Evolución de tu Riqueza Neta</CardTitle>
+                  <CardDescription>Compara cómo crece tu patrimonio real a lo largo del tiempo.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="h-[350px] w-full mt-4">
@@ -282,12 +317,12 @@ export default function ComprarVsAlquilar() {
                         <YAxis 
                           axisLine={false} 
                           tickLine={false} 
-                          tickFormatter={(value) => `${(value/1000).toFixed(0)}k€`}
+                          tickFormatter={(value) => `${(value/1000).toFixed(0)}k`}
                         />
                         <Tooltip 
                           formatter={(value: any) => formatCurrency(Number(value))}
                           cursor={{fill: 'transparent'}}
-                          contentStyle={{ borderRadius: '8px', border: '1px solid hsl(var(--border))' }}
+                          contentStyle={{ borderRadius: '8px', border: '1px solid hsl(var(--border))', backgroundColor: 'hsl(var(--card))' }}
                         />
                         <Legend />
                         <Bar dataKey="patrimonioCompra" name="Patrimonio Comprando" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
@@ -295,20 +330,6 @@ export default function ComprarVsAlquilar() {
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-slate-100 dark:bg-slate-900 border-none">
-                <CardContent className="p-6">
-                  <h4 className="font-semibold mb-3 flex items-center gap-2">
-                    <Info className="h-5 w-5 text-primary" />
-                    ¿Cómo funciona este cálculo?
-                  </h4>
-                  <ul className="text-sm space-y-2 text-muted-foreground list-disc pl-5">
-                    <li><strong>Comprar:</strong> Asume que gastas tus ahorros en la entrada e impuestos. Tu patrimonio es el valor de la casa (que se revaloriza) menos la deuda restante de la hipoteca. Al final del plazo, la casa es 100% tuya.</li>
-                    <li><strong>Alquilar:</strong> Asume que no compras y por tanto puedes invertir tus ahorros iniciales con una rentabilidad anual. Tu patrimonio son esos ahorros más los intereses compuestos generados.</li>
-                    <li>Este modelo es una proyección matemática. En la vida real, comprar ofrece estabilidad psicológica, mientras que alquilar ofrece flexibilidad geográfica. Ambas son válidas.</li>
-                  </ul>
                 </CardContent>
               </Card>
 
