@@ -26,7 +26,7 @@ export function Footer() {
               <li><Link href="/calculadora-hipoteca" className="hover:text-primary transition-colors">Calculadora de hipotecas</Link></li>
               <li><Link href="/comprar-vs-alquilar" className="hover:text-primary transition-colors">Comprar vs Alquilar</Link></li>
               <li><Link href="/fija-vs-variable" className="hover:text-primary transition-colors">Fija vs Variable</Link></li>
-              <li><Link href="/calculadora-hipoteca" className="hover:text-primary transition-colors">Calculadora de gastos</Link></li>
+              <li><Link href="/gastos-compraventa" className="hover:text-primary transition-colors">Calculadora de gastos</Link></li>
             </ul>
           </div>
 

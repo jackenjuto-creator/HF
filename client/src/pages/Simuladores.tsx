@@ -17,7 +17,7 @@ export default function Simuladores() {
       title: "Calculadora de Gastos de Compraventa",
       description: "Descubre exactamente cuánto dinero necesitas tener ahorrado para los impuestos y notaría.",
       icon: Percent,
-      link: "/calculadora-hipoteca", // Usamos la misma página por ahora
+      link: "/gastos-compraventa",
       color: "bg-purple-500/10 text-purple-600"
     }
   ];
