@@ -58,7 +58,7 @@ const terminos = [
   }
 ];
 
-export default function Glosario() {
+export default function Diccionario() {
   const [searchTerm, setSearchTerm] = useState("");
 
   const terminosFiltrados = terminos.filter(t => 
@@ -73,7 +73,7 @@ export default function Glosario() {
       <main className="flex-1 py-12">
         <div className="container px-4 mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">Glosario Financiero</h1>
+            <h1 className="text-3xl md:text-5xl font-bold mb-4">Diccionario Financiero</h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Traducimos el "lenguaje de los banqueros" a español real. Entiende qué estás firmando sin necesidad de un máster en economía.
             </p>

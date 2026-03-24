@@ -34,7 +34,7 @@ export function Footer() {
             <h3 className="font-semibold text-white mb-4">Aprende</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/blog" className="hover:text-primary transition-colors">Blog Inmobiliario</Link></li>
-              <li><Link href="/glosario" className="hover:text-primary transition-colors">Glosario Financiero</Link></li>
+              <li><Link href="/diccionario" className="hover:text-primary transition-colors">Diccionario Financiero</Link></li>
               <li><Link href="/mercado" className="hover:text-primary transition-colors">Análisis de Mercado</Link></li>
               <li><Link href="/mejor-hipoteca" className="hover:text-primary transition-colors">Estudio Gratuito</Link></li>
             </ul>

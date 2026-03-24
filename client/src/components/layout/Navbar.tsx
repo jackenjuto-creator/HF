@@ -21,8 +21,8 @@ export function Navbar() {
       <Link href="/blog" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
         Blog
       </Link>
-      <Link href="/glosario" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-        Glosario
+      <Link href="/diccionario" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+        Diccionario
       </Link>
     </>
   );

@@ -8,7 +8,7 @@ import CalculadoraHipoteca from "@/pages/CalculadoraHipoteca";
 import ComprarVsAlquilar from "@/pages/ComprarVsAlquilar";
 import FijaVsVariable from "@/pages/FijaVsVariable";
 import Mercado from "@/pages/Mercado";
-import Glosario from "@/pages/Glosario";
+import Diccionario from "@/pages/Diccionario";
 import Blog from "@/pages/Blog";
 import Articulo from "@/pages/Articulo";
 import MejorHipoteca from "@/pages/MejorHipoteca";
@@ -27,7 +27,7 @@ function Router() {
       <Route path="/comprar-vs-alquilar" component={ComprarVsAlquilar}/>
       <Route path="/fija-vs-variable" component={FijaVsVariable}/>
       <Route path="/mercado" component={Mercado}/>
-      <Route path="/glosario" component={Glosario}/>
+      <Route path="/diccionario" component={Diccionario}/>
       <Route path="/blog" component={Blog}/>
       <Route path="/blog/:slug" component={Articulo}/>
       <Route path="/mejor-hipoteca" component={MejorHipoteca}/>
