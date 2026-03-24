@@ -27,8 +27,8 @@ export function CTA() {
               </Link>
             </Button>
             <Button size="lg" variant="outline" className="h-14 px-8 text-base bg-transparent text-white border-white/30 hover:bg-white/10 rounded-xl" asChild>
-              <Link href="/registro">
-                Crear cuenta para guardar simulaciones
+              <Link href="/mejor-hipoteca">
+                Estudio de hipoteca personalizado
               </Link>
             </Button>
           </div>

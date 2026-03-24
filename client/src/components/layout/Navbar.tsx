@@ -9,10 +9,10 @@ export function Navbar() {
 
   const NavLinks = () => (
     <>
-      <Link href="/calculadora-hipoteca" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+      <Link href="/simuladores" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
         Simuladores
       </Link>
-      <Link href="/comprar-vs-alquilar" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+      <Link href="/comparadores" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
         Comparadores
       </Link>
       <Link href="/mercado" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
