@@ -19,7 +19,7 @@ export default function FijaVsVariable() {
   
   // Hipoteca Variable
   const [diferencialVariable, setDiferencialVariable] = useState(0.7);
-  const [euriborActual, setEuriborActual] = useState(3.5);
+  const [euriborActual, setEuriborActual] = useState(2.71); // Euribor actual actualizado a marzo 2026 aprox
   
   // Escenarios Euribor futuro (simulados)
   const [escenarioEuribor, setEscenarioEuribor] = useState("medio"); // bajo, medio, alto
