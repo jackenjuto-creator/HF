@@ -193,8 +193,24 @@ export default function CalculadoraHipoteca() {
                     )}
                     
                     {entradaAportada >= 0 && ahorro < ahorroMinimoRecomendado && (
-                      <div className="mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 rounded-lg text-sm border border-amber-200 dark:border-amber-800/30">
-                        <strong>Recomendación:</strong> Estás aportando una entrada del {((entradaEfectiva / precio) * 100).toFixed(1)}%. Los bancos tradicionales suelen exigir un 20% de entrada ({formatCurrency(precio * 0.20)}). Te faltan {formatCurrency(ahorroMinimoRecomendado - ahorro)} para el ahorro ideal.
+                      <div className="space-y-4">
+                        <div className="mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 rounded-lg text-sm border border-amber-200 dark:border-amber-800/30">
+                          <strong>Atención:</strong> Estás aportando una entrada del {((entradaEfectiva / precio) * 100).toFixed(1)}%. Los bancos tradicionales suelen exigir un 20% de entrada ({formatCurrency(precio * 0.20)}). Te faltan {formatCurrency(ahorroMinimoRecomendado - ahorro)} para el ahorro ideal.
+                        </div>
+                        
+                        <div className="mt-2 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800/30 rounded-xl relative overflow-hidden">
+                          <div className="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+                          <h4 className="font-bold text-blue-800 dark:text-blue-300 text-sm mb-1 flex items-center gap-2">
+                            <span className="bg-blue-100 dark:bg-blue-800 text-blue-700 dark:text-blue-200 text-[10px] uppercase px-2 py-0.5 rounded-full tracking-wide">Oportunidad</span>
+                            ¿No llegas al 20% de entrada?
+                          </h4>
+                          <p className="text-sm text-blue-700/90 dark:text-blue-300/90 mb-3">
+                            Si eres menor de 35 años o cumples ciertos requisitos, puedes optar a hipotecas del 95% e incluso del 100% con avales ICO.
+                          </p>
+                          <a href="/mejor-hipoteca" className="inline-flex items-center justify-center text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white transition-colors h-9 px-4 rounded-lg w-full sm:w-auto">
+                            Comprobar si cumplo requisitos
+                          </a>
+                        </div>
                       </div>
                     )}
 
