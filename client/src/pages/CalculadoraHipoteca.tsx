@@ -10,26 +10,30 @@ import { LeadBanner } from "@/components/sections/LeadBanner";
 
 export default function CalculadoraHipoteca() {
   const [precio, setPrecio] = useState(200000);
-  const [ahorro, setAhorro] = useState(40000);
+  const [ahorro, setAhorro] = useState(60000); // 20% + 10% for a 200k house = 60k
   const [plazo, setPlazo] = useState(30);
   const [interes, setInteres] = useState(2.5);
   const [gastosPct, setGastosPct] = useState(10); // 10% de gastos aproximadamente en España
 
   // Cálculos
-  const importeHipoteca = precio - ahorro;
   const gastosEstimados = (precio * gastosPct) / 100;
-  const ahorroNecesario = ahorro + gastosEstimados;
+  // El ahorro va primero a gastos, luego a la entrada
+  const entradaAportada = ahorro - gastosEstimados; 
+  const entradaEfectiva = Math.max(0, entradaAportada);
+  
+  const importeHipoteca = Math.max(0, precio - entradaEfectiva);
+  const ahorroMinimoRecomendado = (precio * 0.20) + gastosEstimados; // 20% entrada + 10% gastos
   
   const i = interes / 100 / 12; // Interés mensual
   const n = plazo * 12; // Número de pagos
   
   // Fórmula de cuota mensual: M = P [ i(1 + i)^n ] / [ (1 + i)^n - 1 ]
   const cuotaMensual = importeHipoteca > 0 
-    ? (importeHipoteca * i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1)
+    ? (i > 0 ? (importeHipoteca * i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1) : importeHipoteca / n)
     : 0;
     
   const totalPagado = cuotaMensual * n;
-  const totalIntereses = totalPagado - importeHipoteca;
+  const totalIntereses = Math.max(0, totalPagado - importeHipoteca);
 
   const chartData = [
     { name: "Principal", value: importeHipoteca, color: "hsl(var(--primary))" },
@@ -81,20 +85,20 @@ export default function CalculadoraHipoteca() {
                   {/* Ahorro aportado */}
                   <div className="space-y-4">
                     <div className="flex justify-between items-center">
-                      <Label htmlFor="ahorro" className="text-base">Ahorro aportado</Label>
-                      <span className="font-semibold text-lg">{formatCurrency(ahorro)}</span>
+                      <Label htmlFor="ahorro" className="text-base">Tu ahorro total aportado</Label>
+                      <span className="font-semibold text-lg text-primary">{formatCurrency(ahorro)}</span>
                     </div>
                     <Slider
                       id="ahorro"
                       min={0}
-                      max={precio}
+                      max={precio * 1.2}
                       step={1000}
                       value={[ahorro]}
                       onValueChange={(val) => setAhorro(val[0])}
                       className="py-4"
                     />
                     <p className="text-xs text-muted-foreground mt-1">
-                      Aportas el {((ahorro / precio) * 100).toFixed(1)}% del valor de la vivienda. Los bancos suelen financiar máximo el 80%.
+                      De tu ahorro, {formatCurrency(gastosEstimados)} irán destinados a pagar los impuestos y gastos de notaría. El resto ({formatCurrency(entradaEfectiva)}) será la entrada para la vivienda.
                     </p>
                   </div>
 
@@ -163,28 +167,40 @@ export default function CalculadoraHipoteca() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg">Gastos de Compraventa</CardTitle>
-                  <CardDescription>Dinero que necesitas tener ahorrado</CardDescription>
+                  <CardTitle className="text-lg">Desglose de la Operación</CardTitle>
+                  <CardDescription>A dónde va tu dinero inicial</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Entrada (No financiado)</span>
-                      <span className="font-medium">{formatCurrency(precio - importeHipoteca)}</span>
+                      <span className="text-muted-foreground">Impuestos y gastos ({gastosPct}%)</span>
+                      <span className="font-medium text-red-600 dark:text-red-400">-{formatCurrency(gastosEstimados)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Impuestos y gastos ({gastosPct}%)</span>
-                      <span className="font-medium">{formatCurrency(gastosEstimados)}</span>
+                      <span className="text-muted-foreground">Entrada (Se resta a la hipoteca)</span>
+                      <span className="font-medium text-emerald-600 dark:text-emerald-400">{formatCurrency(entradaEfectiva)}</span>
                     </div>
                     <div className="h-px bg-border w-full"></div>
                     <div className="flex justify-between font-semibold">
-                      <span>Ahorro total necesario</span>
-                      <span className="text-secondary">{formatCurrency(ahorroNecesario)}</span>
+                      <span>Ahorro mínimo ideal (20% + gastos)</span>
+                      <span className="text-slate-800 dark:text-slate-200">{formatCurrency(ahorroMinimoRecomendado)}</span>
                     </div>
                     
-                    {ahorro < ahorroNecesario && (
+                    {entradaAportada < 0 && (
                       <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm border border-red-200 dark:border-red-800/30">
-                        <strong>Atención:</strong> Tu ahorro actual ({formatCurrency(ahorro)}) no cubre la entrada más los gastos ({formatCurrency(ahorroNecesario)}). Necesitas ahorrar {formatCurrency(ahorroNecesario - ahorro)} más.
+                        <strong>Atención:</strong> Tus ahorros ({formatCurrency(ahorro)}) no alcanzan ni para pagar los impuestos y notaría ({formatCurrency(gastosEstimados)}). Necesitas ahorrar más.
+                      </div>
+                    )}
+                    
+                    {entradaAportada >= 0 && ahorro < ahorroMinimoRecomendado && (
+                      <div className="mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 rounded-lg text-sm border border-amber-200 dark:border-amber-800/30">
+                        <strong>Recomendación:</strong> Estás aportando una entrada del {((entradaEfectiva / precio) * 100).toFixed(1)}%. Los bancos tradicionales suelen exigir un 20% de entrada ({formatCurrency(precio * 0.20)}). Te faltan {formatCurrency(ahorroMinimoRecomendado - ahorro)} para el ahorro ideal.
+                      </div>
+                    )}
+
+                    {ahorro >= ahorroMinimoRecomendado && (
+                      <div className="mt-4 p-3 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 rounded-lg text-sm border border-emerald-200 dark:border-emerald-800/30">
+                        <strong>¡Excelente!</strong> Tienes ahorros suficientes para cubrir los gastos y aportar más del 20% de entrada. Podrás conseguir las mejores condiciones del mercado.
                       </div>
                     )}
                   </div>
@@ -194,7 +210,7 @@ export default function CalculadoraHipoteca() {
               {importeHipoteca > 0 && totalIntereses > 0 && (
                 <Card>
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-lg">Distribución de Costes</CardTitle>
+                    <CardTitle className="text-lg">Distribución de Pagos al Banco</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="h-[200px] w-full">
