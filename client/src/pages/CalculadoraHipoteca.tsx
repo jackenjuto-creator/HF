@@ -67,9 +67,17 @@ export default function CalculadoraHipoteca() {
                   
                   {/* Precio */}
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center gap-3">
                       <Label htmlFor="precio" className="text-base">Precio del inmueble</Label>
-                      <span className="font-semibold text-lg">{formatCurrency(precio)}</span>
+                      <div className="flex items-center gap-1">
+                        <Input
+                          type="number"
+                          value={precio}
+                          onChange={(e) => setPrecio(Math.min(1000000, Math.max(50000, Number(e.target.value) || 50000)))}
+                          className="w-32 h-8 text-right font-semibold text-sm"
+                        />
+                        <span className="text-sm text-muted-foreground">€</span>
+                      </div>
                     </div>
                     <Slider
                       id="precio"
@@ -84,9 +92,17 @@ export default function CalculadoraHipoteca() {
 
                   {/* Ahorro aportado */}
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center gap-3">
                       <Label htmlFor="ahorro" className="text-base">Tu ahorro total aportado</Label>
-                      <span className="font-semibold text-lg text-primary">{formatCurrency(ahorro)}</span>
+                      <div className="flex items-center gap-1">
+                        <Input
+                          type="number"
+                          value={ahorro}
+                          onChange={(e) => setAhorro(Math.max(0, Number(e.target.value) || 0))}
+                          className="w-32 h-8 text-right font-semibold text-sm text-primary"
+                        />
+                        <span className="text-sm text-muted-foreground">€</span>
+                      </div>
                     </div>
                     <Slider
                       id="ahorro"

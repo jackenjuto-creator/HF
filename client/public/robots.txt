@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hipoteca-facil.es/sitemap.xml
+Sitemap: https://hipoteca-facil.com/sitemap.xml

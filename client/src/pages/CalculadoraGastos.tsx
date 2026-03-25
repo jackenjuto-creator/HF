@@ -117,9 +117,17 @@ export default function CalculadoraGastos() {
                   
                   {/* Precio */}
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center gap-3">
                       <Label className="text-base font-semibold">Precio de la vivienda</Label>
-                      <span className="text-xl font-bold text-primary">{formatCurrency(precio)}</span>
+                      <div className="flex items-center gap-1">
+                        <Input
+                          type="number"
+                          value={precio}
+                          onChange={(e) => setPrecio(Math.min(1500000, Math.max(30000, Number(e.target.value) || 30000)))}
+                          className="w-32 h-8 text-right font-bold text-sm text-primary"
+                        />
+                        <span className="text-sm text-muted-foreground">€</span>
+                      </div>
                     </div>
                     <Slider min={30000} max={1500000} step={5000} value={[precio]} onValueChange={(val) => setPrecio(val[0])} />
                   </div>

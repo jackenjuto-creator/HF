@@ -174,17 +174,23 @@ export default function ComprarVsAlquilar() {
                     </CardHeader>
                     <CardContent className="space-y-6 pt-6">
                       <div className="space-y-3">
-                        <div className="flex justify-between items-center">
+                        <div className="flex justify-between items-center gap-2">
                           <Label className="text-sm font-semibold">Precio vivienda</Label>
-                          <span className="font-bold text-base">{formatCurrency(precioCompra)}</span>
+                          <div className="flex items-center gap-1">
+                            <Input type="number" value={precioCompra} onChange={(e) => setPrecioCompra(Math.min(1000000, Math.max(50000, Number(e.target.value) || 50000)))} className="w-28 h-7 text-right font-bold text-xs" />
+                            <span className="text-xs text-muted-foreground">€</span>
+                          </div>
                         </div>
                         <Slider min={50000} max={1000000} step={5000} value={[precioCompra]} onValueChange={(val) => setPrecioCompra(val[0])} className="py-2" />
                       </div>
                       
                       <div className="space-y-3">
-                        <div className="flex justify-between items-center">
+                        <div className="flex justify-between items-center gap-2">
                           <Label className="text-sm font-semibold">Tus ahorros en el banco</Label>
-                          <span className="font-bold text-base text-primary">{formatCurrency(ahorroCompra)}</span>
+                          <div className="flex items-center gap-1">
+                            <Input type="number" value={ahorroCompra} onChange={(e) => setAhorroCompra(Math.min(precioCompra, Math.max(0, Number(e.target.value) || 0)))} className="w-28 h-7 text-right font-bold text-xs text-primary" />
+                            <span className="text-xs text-muted-foreground">€</span>
+                          </div>
                         </div>
                         <Slider min={10000} max={precioCompra} step={5000} value={[ahorroCompra]} onValueChange={(val) => setAhorroCompra(val[0])} className="py-2" />
                         <div className="bg-amber-50 dark:bg-amber-950/30 p-3 rounded-lg border border-amber-100 dark:border-amber-900/50 flex gap-2 items-start mt-2">
@@ -222,9 +228,12 @@ export default function ComprarVsAlquilar() {
                     </CardHeader>
                     <CardContent className="space-y-6 pt-6">
                       <div className="space-y-3">
-                        <div className="flex justify-between items-center">
+                        <div className="flex justify-between items-center gap-2">
                           <Label className="text-sm font-semibold">Alquiler mensual equivalente</Label>
-                          <span className="font-bold text-base">{formatCurrency(alquilerMensual)}/mes</span>
+                          <div className="flex items-center gap-1">
+                            <Input type="number" value={alquilerMensual} onChange={(e) => setAlquilerMensual(Math.min(4000, Math.max(300, Number(e.target.value) || 300)))} className="w-24 h-7 text-right font-bold text-xs" />
+                            <span className="text-xs text-muted-foreground">€/mes</span>
+                          </div>
                         </div>
                         <Slider min={300} max={4000} step={50} value={[alquilerMensual]} onValueChange={(val) => setAlquilerMensual(val[0])} className="py-2" />
                       </div>
@@ -240,26 +249,35 @@ export default function ComprarVsAlquilar() {
                     </CardHeader>
                     <CardContent className="space-y-8 pt-6">
                       <div className="space-y-3">
-                        <Label className="flex justify-between font-semibold">
-                          <span>Revalorización vivienda anual</span>
-                          <span className="text-primary">{revalorizacionAnual}%</span>
-                        </Label>
+                        <div className="flex justify-between items-center gap-2">
+                          <Label className="font-semibold text-sm">Revalorización vivienda anual</Label>
+                          <div className="flex items-center gap-1">
+                            <Input type="number" step="0.5" value={revalorizacionAnual} onChange={(e) => setRevalorizacionAnual(Math.min(8, Math.max(-2, Number(e.target.value))))} className="w-20 h-7 text-right font-bold text-xs text-primary" />
+                            <span className="text-xs text-muted-foreground">%</span>
+                          </div>
+                        </div>
                         <Slider min={-2} max={8} step={0.5} value={[revalorizacionAnual]} onValueChange={(val) => setRevalorizacionAnual(val[0])} />
                       </div>
                       
                       <div className="space-y-3">
-                        <Label className="flex justify-between font-semibold">
-                          <span>Subida anual del alquiler e IBI</span>
-                          <span className="text-secondary">{inflacionAlquiler}%</span>
-                        </Label>
+                        <div className="flex justify-between items-center gap-2">
+                          <Label className="font-semibold text-sm">Subida anual del alquiler e IBI</Label>
+                          <div className="flex items-center gap-1">
+                            <Input type="number" step="0.5" value={inflacionAlquiler} onChange={(e) => setInflacionAlquiler(Math.min(5, Math.max(0, Number(e.target.value))))} className="w-20 h-7 text-right font-bold text-xs text-secondary" />
+                            <span className="text-xs text-muted-foreground">%</span>
+                          </div>
+                        </div>
                         <Slider min={0} max={5} step={0.5} value={[inflacionAlquiler]} onValueChange={(val) => setInflacionAlquiler(val[0])} />
                       </div>
                       
                       <div className="space-y-3">
-                        <Label className="flex justify-between font-semibold">
-                          <span>Rentabilidad de inversiones (S&P500)</span>
-                          <span className="text-blue-600">{rentabilidadAhorros}%</span>
-                        </Label>
+                        <div className="flex justify-between items-center gap-2">
+                          <Label className="font-semibold text-sm">Rentabilidad de inversiones (S&P500)</Label>
+                          <div className="flex items-center gap-1">
+                            <Input type="number" step="0.5" value={rentabilidadAhorros} onChange={(e) => setRentabilidadAhorros(Math.min(12, Math.max(0, Number(e.target.value))))} className="w-20 h-7 text-right font-bold text-xs text-blue-600" />
+                            <span className="text-xs text-muted-foreground">%</span>
+                          </div>
+                        </div>
                         <Slider min={0} max={12} step={0.5} value={[rentabilidadAhorros]} onValueChange={(val) => setRentabilidadAhorros(val[0])} />
                         <p className="text-xs text-muted-foreground leading-snug">El interés compuesto anual estimado al invertir tus ahorros en bolsa en lugar de comprar.</p>
                       </div>

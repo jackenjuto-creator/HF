@@ -105,9 +105,17 @@ export default function FijaVsVariable() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="space-y-3">
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center gap-3">
                       <Label>Importe Hipoteca</Label>
-                      <span className="font-semibold">{formatCurrency(importeHipoteca)}</span>
+                      <div className="flex items-center gap-1">
+                        <Input
+                          type="number"
+                          value={importeHipoteca}
+                          onChange={(e) => setImporteHipoteca(Math.min(800000, Math.max(50000, Number(e.target.value) || 50000)))}
+                          className="w-32 h-8 text-right font-semibold text-sm"
+                        />
+                        <span className="text-sm text-muted-foreground">€</span>
+                      </div>
                     </div>
                     <Slider min={50000} max={800000} step={5000} value={[importeHipoteca]} onValueChange={(val) => setImporteHipoteca(val[0])} />
                   </div>
