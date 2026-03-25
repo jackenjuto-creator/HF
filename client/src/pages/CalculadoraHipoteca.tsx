@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from "recharts";
 import { LeadBanner } from "@/components/sections/LeadBanner";
 
@@ -70,10 +71,12 @@ export default function CalculadoraHipoteca() {
                     <div className="flex justify-between items-center gap-3">
                       <Label htmlFor="precio" className="text-base">Precio del inmueble</Label>
                       <div className="flex items-center gap-1">
-                        <Input
-                          type="number"
+                        <NumericInput
                           value={precio}
-                          onChange={(e) => setPrecio(Math.min(1000000, Math.max(50000, Number(e.target.value) || 50000)))}
+                          onChange={(v) => setPrecio(v)}
+                          min={50000}
+                          max={1000000}
+                          format="currency"
                           className="w-32 h-8 text-right font-semibold text-sm"
                         />
                         <span className="text-sm text-muted-foreground">€</span>
@@ -95,10 +98,12 @@ export default function CalculadoraHipoteca() {
                     <div className="flex justify-between items-center gap-3">
                       <Label htmlFor="ahorro" className="text-base">Tu ahorro total aportado</Label>
                       <div className="flex items-center gap-1">
-                        <Input
-                          type="number"
+                        <NumericInput
                           value={ahorro}
-                          onChange={(e) => setAhorro(Math.max(0, Number(e.target.value) || 0))}
+                          onChange={(v) => setAhorro(v)}
+                          min={0}
+                          max={precio * 1.2}
+                          format="currency"
                           className="w-32 h-8 text-right font-semibold text-sm text-primary"
                         />
                         <span className="text-sm text-muted-foreground">€</span>

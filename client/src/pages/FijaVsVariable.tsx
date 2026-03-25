@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Info, Lock, ArrowUpDown } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from "recharts";
@@ -108,10 +109,12 @@ export default function FijaVsVariable() {
                     <div className="flex justify-between items-center gap-3">
                       <Label>Importe Hipoteca</Label>
                       <div className="flex items-center gap-1">
-                        <Input
-                          type="number"
+                        <NumericInput
                           value={importeHipoteca}
-                          onChange={(e) => setImporteHipoteca(Math.min(800000, Math.max(50000, Number(e.target.value) || 50000)))}
+                          onChange={(v) => setImporteHipoteca(v)}
+                          min={50000}
+                          max={800000}
+                          format="currency"
                           className="w-32 h-8 text-right font-semibold text-sm"
                         />
                         <span className="text-sm text-muted-foreground">€</span>

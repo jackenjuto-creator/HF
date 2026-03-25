@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -120,10 +121,12 @@ export default function CalculadoraGastos() {
                     <div className="flex justify-between items-center gap-3">
                       <Label className="text-base font-semibold">Precio de la vivienda</Label>
                       <div className="flex items-center gap-1">
-                        <Input
-                          type="number"
+                        <NumericInput
                           value={precio}
-                          onChange={(e) => setPrecio(Math.min(1500000, Math.max(30000, Number(e.target.value) || 30000)))}
+                          onChange={(v) => setPrecio(v)}
+                          min={30000}
+                          max={1500000}
+                          format="currency"
                           className="w-32 h-8 text-right font-bold text-sm text-primary"
                         />
                         <span className="text-sm text-muted-foreground">€</span>

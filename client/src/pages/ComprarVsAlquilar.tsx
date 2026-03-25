@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -177,7 +178,7 @@ export default function ComprarVsAlquilar() {
                         <div className="flex justify-between items-center gap-2">
                           <Label className="text-sm font-semibold">Precio vivienda</Label>
                           <div className="flex items-center gap-1">
-                            <Input type="number" value={precioCompra} onChange={(e) => setPrecioCompra(Math.min(1000000, Math.max(50000, Number(e.target.value) || 50000)))} className="w-28 h-7 text-right font-bold text-xs" />
+                            <NumericInput value={precioCompra} onChange={(v) => setPrecioCompra(v)} min={50000} max={1000000} format="currency" className="w-28 h-7 text-right font-bold text-xs" />
                             <span className="text-xs text-muted-foreground">€</span>
                           </div>
                         </div>
@@ -188,7 +189,7 @@ export default function ComprarVsAlquilar() {
                         <div className="flex justify-between items-center gap-2">
                           <Label className="text-sm font-semibold">Tus ahorros en el banco</Label>
                           <div className="flex items-center gap-1">
-                            <Input type="number" value={ahorroCompra} onChange={(e) => setAhorroCompra(Math.min(precioCompra, Math.max(0, Number(e.target.value) || 0)))} className="w-28 h-7 text-right font-bold text-xs text-primary" />
+                            <NumericInput value={ahorroCompra} onChange={(v) => setAhorroCompra(v)} min={0} max={precioCompra} format="currency" className="w-28 h-7 text-right font-bold text-xs text-primary" />
                             <span className="text-xs text-muted-foreground">€</span>
                           </div>
                         </div>
@@ -231,7 +232,7 @@ export default function ComprarVsAlquilar() {
                         <div className="flex justify-between items-center gap-2">
                           <Label className="text-sm font-semibold">Alquiler mensual equivalente</Label>
                           <div className="flex items-center gap-1">
-                            <Input type="number" value={alquilerMensual} onChange={(e) => setAlquilerMensual(Math.min(4000, Math.max(300, Number(e.target.value) || 300)))} className="w-24 h-7 text-right font-bold text-xs" />
+                            <NumericInput value={alquilerMensual} onChange={(v) => setAlquilerMensual(v)} min={300} max={4000} format="currency" className="w-24 h-7 text-right font-bold text-xs" />
                             <span className="text-xs text-muted-foreground">€/mes</span>
                           </div>
                         </div>
@@ -252,7 +253,7 @@ export default function ComprarVsAlquilar() {
                         <div className="flex justify-between items-center gap-2">
                           <Label className="font-semibold text-sm">Revalorización vivienda anual</Label>
                           <div className="flex items-center gap-1">
-                            <Input type="number" step="0.5" value={revalorizacionAnual} onChange={(e) => setRevalorizacionAnual(Math.min(8, Math.max(-2, Number(e.target.value))))} className="w-20 h-7 text-right font-bold text-xs text-primary" />
+                            <NumericInput value={revalorizacionAnual} onChange={(v) => setRevalorizacionAnual(v)} min={-2} max={8} decimals format="percent" className="w-20 h-7 text-right font-bold text-xs text-primary" />
                             <span className="text-xs text-muted-foreground">%</span>
                           </div>
                         </div>
@@ -263,7 +264,7 @@ export default function ComprarVsAlquilar() {
                         <div className="flex justify-between items-center gap-2">
                           <Label className="font-semibold text-sm">Subida anual del alquiler e IBI</Label>
                           <div className="flex items-center gap-1">
-                            <Input type="number" step="0.5" value={inflacionAlquiler} onChange={(e) => setInflacionAlquiler(Math.min(5, Math.max(0, Number(e.target.value))))} className="w-20 h-7 text-right font-bold text-xs text-secondary" />
+                            <NumericInput value={inflacionAlquiler} onChange={(v) => setInflacionAlquiler(v)} min={0} max={5} decimals format="percent" className="w-20 h-7 text-right font-bold text-xs text-secondary" />
                             <span className="text-xs text-muted-foreground">%</span>
                           </div>
                         </div>
@@ -274,7 +275,7 @@ export default function ComprarVsAlquilar() {
                         <div className="flex justify-between items-center gap-2">
                           <Label className="font-semibold text-sm">Rentabilidad de inversiones (S&P500)</Label>
                           <div className="flex items-center gap-1">
-                            <Input type="number" step="0.5" value={rentabilidadAhorros} onChange={(e) => setRentabilidadAhorros(Math.min(12, Math.max(0, Number(e.target.value))))} className="w-20 h-7 text-right font-bold text-xs text-blue-600" />
+                            <NumericInput value={rentabilidadAhorros} onChange={(v) => setRentabilidadAhorros(v)} min={0} max={12} decimals format="percent" className="w-20 h-7 text-right font-bold text-xs text-blue-600" />
                             <span className="text-xs text-muted-foreground">%</span>
                           </div>
                         </div>
