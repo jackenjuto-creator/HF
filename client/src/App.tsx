@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CookieBanner } from "@/components/layout/CookieBanner";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import Home from "@/pages/Home";
 import CalculadoraHipoteca from "@/pages/CalculadoraHipoteca";
 import ComprarVsAlquilar from "@/pages/ComprarVsAlquilar";
@@ -21,24 +22,27 @@ import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home}/>
-      <Route path="/simuladores" component={Simuladores}/>
-      <Route path="/comparadores" component={Comparadores}/>
-      <Route path="/calculadora-hipoteca" component={CalculadoraHipoteca}/>
-      <Route path="/gastos-compraventa" component={CalculadoraGastos}/>
-      <Route path="/comprar-vs-alquilar" component={ComprarVsAlquilar}/>
-      <Route path="/fija-vs-variable" component={FijaVsVariable}/>
-      <Route path="/mercado" component={Mercado}/>
-      <Route path="/diccionario" component={Diccionario}/>
-      <Route path="/blog" component={Blog}/>
-      <Route path="/blog/:slug" component={Articulo}/>
-      <Route path="/mejor-hipoteca" component={MejorHipoteca}/>
-      <Route path="/aviso-legal" component={Legal}/>
-      <Route path="/privacidad" component={Legal}/>
-      <Route path="/cookies" component={Legal}/>
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <ScrollToTop />
+      <Switch>
+        <Route path="/" component={Home}/>
+        <Route path="/simuladores" component={Simuladores}/>
+        <Route path="/comparadores" component={Comparadores}/>
+        <Route path="/calculadora-hipoteca" component={CalculadoraHipoteca}/>
+        <Route path="/gastos-compraventa" component={CalculadoraGastos}/>
+        <Route path="/comprar-vs-alquilar" component={ComprarVsAlquilar}/>
+        <Route path="/fija-vs-variable" component={FijaVsVariable}/>
+        <Route path="/mercado" component={Mercado}/>
+        <Route path="/diccionario" component={Diccionario}/>
+        <Route path="/blog" component={Blog}/>
+        <Route path="/blog/:slug" component={Articulo}/>
+        <Route path="/mejor-hipoteca" component={MejorHipoteca}/>
+        <Route path="/aviso-legal" component={Legal}/>
+        <Route path="/privacidad" component={Legal}/>
+        <Route path="/cookies" component={Legal}/>
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 
