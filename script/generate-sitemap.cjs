@@ -14,7 +14,7 @@ while ((match = slugRegex.exec(blogDataRaw)) !== null) {
 
 console.log(`Encontrados ${slugs.length} artículos del blog.`);
 
-const domain = 'https://hipotecafacil.es';
+const domain = 'https://hipoteca-facil.es';
 
 // Páginas estáticas
 const staticPages = [
