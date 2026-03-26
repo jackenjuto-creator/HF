@@ -1,5 +1,7 @@
+import { eq, desc, sql } from "drizzle-orm";
+import { db } from "./db";
+import { users, leads, pageViews } from "@shared/schema";
 import { type User, type InsertUser, type InsertLead, type Lead } from "@shared/schema";
-import { randomUUID } from "crypto";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -11,62 +13,45 @@ export interface IStorage {
   getPageViewStats(): Promise<{ total: number; byPath: { path: string; count: number }[] }>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private leads: Map<string, Lead>;
-  private views: { id: string; path: string; createdAt: Date }[];
-
-  constructor() {
-    this.users = new Map();
-    this.leads = new Map();
-    this.views = [];
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db.insert(users).values(insertUser).returning();
     return user;
   }
 
   async createLead(insertLead: InsertLead): Promise<Lead> {
-    const id = randomUUID();
-    const lead: Lead = { ...insertLead, id, createdAt: new Date() };
-    this.leads.set(id, lead);
+    const [lead] = await db.insert(leads).values(insertLead).returning();
     return lead;
   }
 
   async getLeads(): Promise<Lead[]> {
-    return Array.from(this.leads.values()).sort(
-      (a, b) => (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0)
-    );
+    return db.select().from(leads).orderBy(desc(leads.createdAt));
   }
 
   async recordPageView(path: string): Promise<void> {
-    this.views.push({ id: randomUUID(), path, createdAt: new Date() });
+    await db.insert(pageViews).values({ path });
   }
 
   async getPageViewStats(): Promise<{ total: number; byPath: { path: string; count: number }[] }> {
-    const total = this.views.length;
-    const counts: Record<string, number> = {};
-    for (const v of this.views) {
-      counts[v.path] = (counts[v.path] ?? 0) + 1;
-    }
-    const byPath = Object.entries(counts)
-      .map(([path, count]) => ({ path, count }))
-      .sort((a, b) => b.count - a.count);
-    return { total, byPath };
+    const rows = await db
+      .select({ path: pageViews.path, count: sql<number>`count(*)::int` })
+      .from(pageViews)
+      .groupBy(pageViews.path)
+      .orderBy(desc(sql`count(*)`));
+
+    const total = rows.reduce((sum, r) => sum + r.count, 0);
+    return { total, byPath: rows };
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
