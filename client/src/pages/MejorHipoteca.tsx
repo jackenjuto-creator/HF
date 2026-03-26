@@ -49,19 +49,40 @@ export default function MejorHipoteca() {
     if (step > 1) setStep(step - 1);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simular envío a CRM
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const body = {
+        nombre: formData.nombre,
+        email: formData.email,
+        telefono: formData.telefono,
+        finalidad: formData.finalidad || null,
+        estado: formData.estado || null,
+        precio: formData.precio ? parseInt(formData.precio) : null,
+        ahorro: formData.ahorro ? parseInt(formData.ahorro) : null,
+        situacionLaboral: formData.situacionLaboral || null,
+        ingresos: formData.ingresos ? parseInt(formData.ingresos) : null,
+      };
+      await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
       setSuccess(true);
       toast({
         title: "¡Solicitud enviada con éxito!",
         description: "Un asesor experto se pondrá en contacto contigo en las próximas 24h.",
       });
-    }, 2000);
+    } catch {
+      toast({
+        title: "Error al enviar",
+        description: "Por favor inténtalo de nuevo.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const progressValue = (step / totalSteps) * 100;

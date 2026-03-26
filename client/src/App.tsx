@@ -1,4 +1,5 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
+import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -18,12 +19,27 @@ import MejorHipoteca from "@/pages/MejorHipoteca";
 import Legal from "@/pages/Legal";
 import Simuladores from "@/pages/Simuladores";
 import Comparadores from "@/pages/Comparadores";
+import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
+
+function PageViewTracker() {
+  const [location] = useLocation();
+  useEffect(() => {
+    if (location === "/admin") return;
+    fetch("/api/page-view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: location }),
+    }).catch(() => {});
+  }, [location]);
+  return null;
+}
 
 function Router() {
   return (
     <>
       <ScrollToTop />
+      <PageViewTracker />
       <Switch>
         <Route path="/" component={Home}/>
         <Route path="/simuladores" component={Simuladores}/>
@@ -40,6 +56,7 @@ function Router() {
         <Route path="/aviso-legal" component={Legal}/>
         <Route path="/privacidad" component={Legal}/>
         <Route path="/cookies" component={Legal}/>
+        <Route path="/admin" component={Admin}/>
         <Route component={NotFound} />
       </Switch>
     </>
