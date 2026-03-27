@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calculator, ArrowRight, TrendingDown, PiggyBank, Home } from "lucide-react";
 import { Link } from "wouter";
+import heroHomeWebp from "@/assets/images/hero-home.webp";
 import heroHomeImg from "@/assets/images/hero-home.png";
 
 export function Hero() {
@@ -64,11 +65,16 @@ export function Hero() {
             {/* Main Image */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20">
               <div className="aspect-[4/3] w-full">
-                <img 
-                  src={heroHomeImg} 
-                  alt="Familia feliz en su nueva casa moderna" 
-                  className="w-full h-full object-cover"
-                />
+                <picture>
+                  <source srcSet={heroHomeWebp} type="image/webp" />
+                  <img
+                    src={heroHomeImg}
+                    alt="Familia feliz en su nueva casa moderna"
+                    className="w-full h-full object-cover"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </picture>
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
             </div>

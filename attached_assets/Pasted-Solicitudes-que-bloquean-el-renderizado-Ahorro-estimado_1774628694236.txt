@@ -1,0 +1,183 @@
+Solicitudes que bloquean el renderizado Ahorro estimado de 1220 ms
+Las solicitudes están bloqueando el renderizado inicial de la página, lo que puede retrasar el LCP. Si se posponen o se insertan, estas solicitudes de red pueden salir de la ruta crítica.LCPFCPSin puntuar
+URL
+Tamaño de la transferencia
+Duración
+hipoteca-facil.com Propio
+24,0 KiB	680 ms
+/assets/index-IojKfUJK.css(hipoteca-facil.com)
+24,0 KiB
+680 ms
+Google Fonts cdn 
+1,7 KiB	780 ms
+/css2?family=…(fonts.googleapis.com)
+1,7 KiB
+780 ms
+Usar tiempos de vida de caché eficientes Ahorro estimado de 597 KiB
+Una duración en caché más larga puede aumentar el número de visitas repetidas a tu página. Más informaciónLCPFCPSin puntuar
+Solicitud
+Tiempo de vida en caché
+Tamaño de la transferencia
+hipoteca-facil.com Propio
+5967 KiB
+/assets/hero-home-CF3waNRM.png(hipoteca-facil.com)
+7d
+1566 KiB
+/assets/ing-aI7rpswB.png(hipoteca-facil.com)
+7d
+725 KiB
+/assets/unicaja-D66eE7JM.png(hipoteca-facil.com)
+7d
+688 KiB
+/assets/bankinter-BW3tqDDH.png(hipoteca-facil.com)
+7d
+674 KiB
+/assets/santander-YuYsRLgY.png(hipoteca-facil.com)
+7d
+583 KiB
+/assets/ibercaja-CUkn7GOU.png(hipoteca-facil.com)
+7d
+416 KiB
+/assets/caixabank-DdkEVMe9.png(hipoteca-facil.com)
+7d
+385 KiB
+/assets/kutxabank-BVOIUjvZ.png(hipoteca-facil.com)
+7d
+318 KiB
+/assets/bbva-jGf-ikuU.png(hipoteca-facil.com)
+7d
+295 KiB
+/assets/index-CIFqnjtd.js(hipoteca-facil.com)
+7d
+292 KiB
+/assets/index-IojKfUJK.css(hipoteca-facil.com)
+7d
+24 KiB
+Redistribución forzada
+Se produce un reflow forzado cuando JavaScript consulta propiedades geométricas (como offsetWidth) después de que los estilos hayan sido invalidados por un cambio en el estado del DOM. Esto puede provocar un rendimiento deficiente. Consulta más información sobre los reflows forzados y las posibles mitigaciones.Sin puntuar
+Fuente
+Tiempo total de redistribución
+[sin asignación]
+95 ms
+Desglose de LCP
+Cada subparte tiene estrategias de mejora específicas. Lo ideal es que la mayor parte del tiempo de LCP se dedique a cargar los recursos, no a los retrasos.LCPSin puntuar
+Subparte
+Duración
+Time to First Byte
+0 ms
+Retraso de renderizado de elementos
+6440 ms
+Acierta con tu hipoteca y ahorra miles de euros
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-tig…">
+Árbol de dependencia de red
+Evita encadenar solicitudes críticas reduciendo la longitud de las cadenas, disminuyendo el tamaño de los recursos o posponiendo la descarga de recursos innecesarios para mejorar la carga de la página.LCPSin puntuar
+Latencia de ruta crítica máxima: 6562 ms
+Navegación inicial
+https://hipoteca-facil.com - 5255 ms, 2,47 KiB
+/css2?family=…(fonts.googleapis.com) - 5261 ms, 1,71 KiB
+…v20/UcC73FwrK….woff2(fonts.gstatic.com) - 6374 ms, 48,09 KiB
+…v12/LDIoaomQN….woff2(fonts.gstatic.com) - 6373 ms, 27,43 KiB
+/assets/index-CIFqnjtd.js(hipoteca-facil.com) - 6058 ms, 292,44 KiB
+/api/page-view(hipoteca-facil.com) - 6562 ms, 1,22 KiB
+/assets/index-IojKfUJK.css(hipoteca-facil.com) - 5588 ms, 23,99 KiB
+Orígenes preconectados
+Las sugerencias para establecer conexión previamente ayudan al navegador a establecer una conexión antes de que se cargue la página, lo que ahorra tiempo al hacer la primera solicitud a ese origen. A continuación se indican los orígenes con los que la página ha establecido conexión previamente.
+Origen
+Fuente
+https://fonts.googleapis.com/
+head > link
+<link rel="preconnect" href="https://fonts.googleapis.com">
+https://fonts.gstatic.com/
+head > link
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+Candidatos para establecer conexión previamente
+Añade sugerencias para establecer conexión previamente con tus orígenes más importantes, pero intenta usar 4 como máximo.
+No hay más orígenes que sean buenos candidatos para establecer conexión previamente
+Mejorar la entrega de imágenes Ahorro estimado de 5549 KiB
+Si se reduce el tiempo de descarga de las imágenes, se puede mejorar el tiempo de carga percibido de la página y el LCP. Más información sobre la optimización del tamaño de las imágenesLCPFCPSin puntuar
+URL
+Tamaño del recurso
+Ahorro estimado
+hipoteca-facil.com Propio
+5638,9 KiB	5549,1 KiB
+Familia feliz en su nueva casa moderna
+<img alt="Familia feliz en su nueva casa moderna" class="w-full h-full object-cover" src="/assets/hero-home-CF3waNRM.png">
+/assets/hero-home-CF3waNRM.png(hipoteca-facil.com)
+1564,3 KiB
+1490,9 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+1436,4 KiB
+Este archivo de imagen es más grande de lo necesario (1024x768) para las dimensiones mostradas (910x496). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+666,3 KiB
+Logo de ING
+<img alt="Logo de ING" class="h-full w-full object-contain drop-shadow-sm" src="/assets/ing-aI7rpswB.png">
+/assets/ing-aI7rpswB.png(hipoteca-facil.com)
+724,1 KiB
+722,0 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+553,4 KiB
+Este archivo de imagen es más grande de lo necesario (1024x1024) para las dimensiones mostradas (112x112). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+715,4 KiB
+Logo de Unicaja
+<img alt="Logo de Unicaja" class="h-full w-full object-contain drop-shadow-sm" src="/assets/unicaja-D66eE7JM.png">
+/assets/unicaja-D66eE7JM.png(hipoteca-facil.com)
+686,5 KiB
+684,4 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+515,8 KiB
+Este archivo de imagen es más grande de lo necesario (1024x1024) para las dimensiones mostradas (112x112). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+678,3 KiB
+Logo de Bankinter
+<img alt="Logo de Bankinter" class="h-full w-full object-contain drop-shadow-sm" src="/assets/bankinter-BW3tqDDH.png">
+/assets/bankinter-BW3tqDDH.png(hipoteca-facil.com)
+672,7 KiB
+670,6 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+502,0 KiB
+Este archivo de imagen es más grande de lo necesario (1024x1024) para las dimensiones mostradas (112x112). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+664,6 KiB
+Logo de Santander
+<img alt="Logo de Santander" class="h-full w-full object-contain drop-shadow-sm" src="/assets/santander-YuYsRLgY.png">
+/assets/santander-YuYsRLgY.png(hipoteca-facil.com)
+581,4 KiB
+579,4 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+410,7 KiB
+Este archivo de imagen es más grande de lo necesario (1024x1024) para las dimensiones mostradas (112x112). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+574,5 KiB
+Logo de Ibercaja
+<img alt="Logo de Ibercaja" class="h-full w-full object-contain drop-shadow-sm" src="/assets/ibercaja-CUkn7GOU.png">
+/assets/ibercaja-CUkn7GOU.png(hipoteca-facil.com)
+414,9 KiB
+412,9 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+244,2 KiB
+Este archivo de imagen es más grande de lo necesario (1024x1024) para las dimensiones mostradas (112x112). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+409,9 KiB
+Logo de CaixaBank
+<img alt="Logo de CaixaBank" class="h-full w-full object-contain drop-shadow-sm" src="/assets/caixabank-DdkEVMe9.png">
+/assets/caixabank-DdkEVMe9.png(hipoteca-facil.com)
+384,1 KiB
+382,1 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+213,5 KiB
+Este archivo de imagen es más grande de lo necesario (1024x1024) para las dimensiones mostradas (112x112). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+379,5 KiB
+Logo de Kutxabank
+<img alt="Logo de Kutxabank" class="h-full w-full object-contain drop-shadow-sm" src="/assets/kutxabank-BVOIUjvZ.png">
+/assets/kutxabank-BVOIUjvZ.png(hipoteca-facil.com)
+316,8 KiB
+314,7 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+146,1 KiB
+Este archivo de imagen es más grande de lo necesario (1024x1024) para las dimensiones mostradas (112x112). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+313,0 KiB
+Logo de BBVA
+<img alt="Logo de BBVA" class="h-full w-full object-contain drop-shadow-sm" src="/assets/bbva-jGf-ikuU.png">
+/assets/bbva-jGf-ikuU.png(hipoteca-facil.com)
+294,1 KiB
+292,0 KiB
+Usar un formato de imagen moderno (WebP, AVIF) o aumentar la compresión de la imagen podría mejorar el tamaño de descarga de esta imagen.
+123,4 KiB
+Este archivo de imagen es más grande de lo necesario (1024x1024) para las dimensiones mostradas (112x112). Usa imágenes adaptables para reducir el tamaño de descarga de la imagen.
+290,6 KiB

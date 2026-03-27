@@ -2,6 +2,16 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 
+import santanderWebp from "@/assets/images/banks/santander.webp";
+import bbvaWebp from "@/assets/images/banks/bbva.webp";
+import caixabankWebp from "@/assets/images/banks/caixabank.webp";
+import sabadellWebp from "@/assets/images/banks/sabadell.webp";
+import bankinterWebp from "@/assets/images/banks/bankinter.webp";
+import unicajaWebp from "@/assets/images/banks/unicaja.webp";
+import abancaWebp from "@/assets/images/banks/abanca.webp";
+import ibercajaWebp from "@/assets/images/banks/ibercaja.webp";
+import kutxabankWebp from "@/assets/images/banks/kutxabank.webp";
+import ingWebp from "@/assets/images/banks/ing.webp";
 import santanderImg from "@/assets/images/banks/santander.png";
 import bbvaImg from "@/assets/images/banks/bbva.png";
 import caixabankImg from "@/assets/images/banks/caixabank.png";
@@ -14,16 +24,16 @@ import kutxabankImg from "@/assets/images/banks/kutxabank.png";
 import ingImg from "@/assets/images/banks/ing.png";
 
 const banks = [
-  { name: "Santander", img: santanderImg },
-  { name: "BBVA", img: bbvaImg },
-  { name: "CaixaBank", img: caixabankImg },
-  { name: "Sabadell", img: sabadellImg },
-  { name: "Bankinter", img: bankinterImg },
-  { name: "Unicaja", img: unicajaImg },
-  { name: "Abanca", img: abancaImg },
-  { name: "Ibercaja", img: ibercajaImg },
-  { name: "Kutxabank", img: kutxabankImg },
-  { name: "ING", img: ingImg }
+  { name: "Santander", img: santanderImg, webp: santanderWebp },
+  { name: "BBVA", img: bbvaImg, webp: bbvaWebp },
+  { name: "CaixaBank", img: caixabankImg, webp: caixabankWebp },
+  { name: "Sabadell", img: sabadellImg, webp: sabadellWebp },
+  { name: "Bankinter", img: bankinterImg, webp: bankinterWebp },
+  { name: "Unicaja", img: unicajaImg, webp: unicajaWebp },
+  { name: "Abanca", img: abancaImg, webp: abancaWebp },
+  { name: "Ibercaja", img: ibercajaImg, webp: ibercajaWebp },
+  { name: "Kutxabank", img: kutxabankImg, webp: kutxabankWebp },
+  { name: "ING", img: ingImg, webp: ingWebp },
 ];
 
 export function BankLogos() {
@@ -40,23 +50,29 @@ export function BankLogos() {
         {/* Usamos dos contenedores duplicados para el scroll infinito perfecto */}
         <div className="flex animate-marquee shrink-0 items-center space-x-16 px-8">
           {banks.map((bank, i) => (
-            <div 
-              key={`b1-${i}`} 
+            <div
+              key={`b1-${i}`}
               className="flex items-center justify-center h-16 w-32 shrink-0 transition-transform hover:scale-110"
               title={bank.name}
             >
-              <img src={bank.img} alt={`Logo de ${bank.name}`} className="h-full w-full object-contain drop-shadow-sm" />
+              <picture>
+                <source srcSet={bank.webp} type="image/webp" />
+                <img src={bank.img} alt={`Logo de ${bank.name}`} className="h-full w-full object-contain drop-shadow-sm" loading="lazy" decoding="async" width="128" height="64" />
+              </picture>
             </div>
           ))}
         </div>
         <div className="flex animate-marquee shrink-0 items-center space-x-16 px-8">
           {banks.map((bank, i) => (
-            <div 
-              key={`b2-${i}`} 
+            <div
+              key={`b2-${i}`}
               className="flex items-center justify-center h-16 w-32 shrink-0 transition-transform hover:scale-110"
               title={bank.name}
             >
-              <img src={bank.img} alt={`Logo de ${bank.name}`} className="h-full w-full object-contain drop-shadow-sm" />
+              <picture>
+                <source srcSet={bank.webp} type="image/webp" />
+                <img src={bank.img} alt="" aria-hidden="true" className="h-full w-full object-contain drop-shadow-sm" loading="lazy" decoding="async" width="128" height="64" />
+              </picture>
             </div>
           ))}
         </div>

@@ -16,9 +16,11 @@ export function serveStatic(app: Express) {
     etag: true,
     lastModified: true,
     setHeaders: (res, filePath) => {
-      // Cache largo para assets con hash (JS/CSS con fingerprint de vite)
-      if (filePath.match(/\.(js|css|png|jpg|jpeg|gif|ico|woff|woff2|ttf|svg)$/)) {
-        res.setHeader("Cache-Control", "public, max-age=604800, immutable");
+      // Cache 1 año inmutable para assets con hash de Vite (JS, CSS, imágenes)
+      if (filePath.match(/\/assets\/.*\.(js|css|png|jpg|jpeg|gif|webp|ico|woff|woff2|ttf|svg|avif)$/)) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      } else if (filePath.match(/\.(woff|woff2|ttf|otf)$/)) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
       }
       // Cabecera Vary para que CDNs sirvan la versión comprimida correcta
       res.setHeader("Vary", "Accept-Encoding");
