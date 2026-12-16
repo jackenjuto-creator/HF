@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://jess-services-valladolid-jackenjuto-creators-projects.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-<url><loc>https://jess-services-valladolid-jackenjuto-creators-projects.vercel.app/aviso-legal.html</loc></url>
-<url><loc>https://jess-services-valladolid-jackenjuto-creators-projects.vercel.app/privacidad.html</loc></url>
-<url><loc>https://jess-services-valladolid-jackenjuto-creators-projects.vercel.app/cookies.html</loc></url>
-<url><loc>https://jess-services-valladolid.vercel.app/contacto.html</loc></url>
+  <url><loc>https://jess-services-valladolid.vercel.app/</loc></url>
+  <url><loc>https://jess-services-valladolid.vercel.app/servicios.html</loc></url>
+  <url><loc>https://jess-services-valladolid.vercel.app/empresa.html</loc></url>
+  <url><loc>https://jess-services-valladolid.vercel.app/contacto.html</loc></url>
 </urlset>
