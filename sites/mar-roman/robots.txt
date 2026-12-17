@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://mar-roman-valladolid-jackenjuto-creators-projects.vercel.app/sitemap.xml
